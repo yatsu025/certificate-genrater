@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Certificate Generator</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&family=Montserrat:wght@400;700&family=Playfair+Display:wght@400;700&family=Great+Vibes&family=Dancing+Script:wght@400;700&family=Pacifico&family=Lobster&family=Roboto:wght@400;700&family=Lato:wght@400;700&family=Oswald:wght@400;700&family=Merriweather:wght@400;700&family=Raleway:wght@400;700&family=Caveat:wght@400;700&family=Cinzel:wght@400;700&family=Sacramento&display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>Certificate Generator</h1><p>Upload template → set signature and name → download in bulk</p></header>
+<div class="wrap">
+<div>
+  <div id="stage"><div class="empty">First upload your certificate template (JPG/PNG) using the panel.</div></div>
+  <p class="hint">Tip: Drag the name, signature or any text on the certificate to place it where you want.</p>
+  <div id="gal"></div>
+</div>
+<div>
+  <div class="card"><h2>1. Files</h2>
+    <label>Certificate template</label><input type="file" id="tpl" accept="image/*">
+    <label>Signature (transparent PNG works best)</label><input type="file" id="sigf" accept="image/*">
+  </div>
+  <div class="card"><h2>2. Set up layers</h2>
+    <div class="layers" id="layers"></div>
+    <div class="row" style="margin-top:8px"><button id="addT">+ Add text</button><button id="delL">Remove layer</button></div>
+    <div id="props"></div>
+  </div>
+  <div class="card"><h2>3. Participants</h2>
+    <div class="tabs"><button id="tM" class="on">Type names</button><button id="tE">Excel/CSV</button></div>
+    <div id="pM"><textarea id="names" placeholder="One name per line&#10;Rahul Sharma&#10;Priya Singh"></textarea></div>
+    <div id="pE" style="display:none"><input type="file" id="xl" accept=".xlsx,.xls,.csv"><p class="hint">Names should be in the first column (a header row is fine).</p></div>
+    <p class="hint" id="cnt">0 participants</p>
+  </div>
+  <div class="card"><h2>4. Download</h2>
+    <label>Format</label><select id="fmt"><option value="png">PNG</option><option value="jpeg">JPG</option></select>
+    <button id="pall" style="width:100%;margin-top:10px">Preview all certificates</button>
+    <div class="row" style="margin-top:10px"><button id="one">Download single</button><button id="all" class="p">Bulk ZIP</button></div>
+    <div id="prog"><i></i></div>
+  </div>
+</div>
+</div>
+<div id="modal"><canvas id="mcv"></canvas><div class="bar"><button id="mprev">← Previous</button><span id="mcap"></span><button id="mnext">Next →</button><button id="mclose">Close</button></div></div>
+<script src="script.js"></script>
+</body>
+</html>
